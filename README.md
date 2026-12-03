@@ -4,6 +4,22 @@ The public landing page and creative portfolio for [922-Studio](https://studio.9
 
 Live at: **https://studio.922-studio.com**
 
+```mermaid
+flowchart LR
+  subgraph Content["content/ (MDX)"]
+    B["blog"]
+    P["people"]
+    J["projects"]
+    T["timeline"]
+  end
+  Content --> SSG["Build-time SSG<br/>next-mdx-remote + gray-matter"]
+  SSG --> App["Next.js App Router pages<br/>next-intl en/de routing"]
+  App --> D["Docker container"]
+  D --> TR["Traefik"]
+  TR --> V(["Visitor"])
+  CI["CI: 922-Studio/workflows"] -. "build and deploy" .-> D
+```
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -133,3 +149,7 @@ On failure, a GitHub issue is created automatically and a Discord failure alert 
 - **Server**: home lab (`ssh lab`)
 
 For server details see `~/HomeStructure/docs/` on the server or the Planner repo `server.md`.
+
+## License
+
+The source code is released under the [MIT License](LICENSE). The content (blog posts, people profiles and images under `content/` and `public/`) is not covered by it and remains all rights reserved by its authors.
